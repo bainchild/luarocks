@@ -54,7 +54,7 @@ local function detect_sysconfdir()
    if not debug then
       return
    end
-   local src = debug.getinfo(1, "S").source
+   local src = debug.getinfo and debug.getinfo(1, "S").source
    if not src then
       return
    end

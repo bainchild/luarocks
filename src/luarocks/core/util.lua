@@ -58,7 +58,7 @@ function util.show_table(t, tname, top_indent)
    local function basic_serialize(o)
       local so = tostring(o)
       if type(o) == "function" then
-         local info = debug and debug.getinfo(o, "S")
+         local info = debug and debug.getinfo and debug.getinfo(o, "S")
          if not info then
             return ("%q"):format(so)
          end
@@ -95,8 +95,8 @@ function util.show_table(t, tname, top_indent)
                cart = cart .. " = {};\n"
             else
                cart = cart .. " = {\n"
-               for k, v in pairs(value) do
-                  local k = basic_serialize(k)
+               for key, v in pairs(value) do
+                  local k = basic_serialize(key)
                   local fname = ("%s[%s]"):format(name, k)
                   field = ("[%s]"):format(k)
 

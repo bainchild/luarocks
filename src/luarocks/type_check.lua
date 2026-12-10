@@ -134,8 +134,21 @@ local function type_check_item(version, item, typetbl, context)
       end
       local pattern = typetbl._pattern
       if pattern then
-         if not item:match("^" .. pattern .. "$") then
-            local what = typetbl._name or ("'" .. pattern .. "'")
+         local match = false
+         for _, patternString in ipairs(type(pattern) == "string" and { pattern } or pattern) do
+            if item:match("^" .. patternString .. "$") then
+               match = true
+               break
+            end
+         end
+         if not match then
+            local what = typetbl._name
+            if not what then
+               for _, patternString in ipairs(type(pattern) == "string" and { pattern } or pattern) do
+                  what = what and (what .. ", ") or ""
+                  what = what .. "'" .. patternString .. "'"
+               end
+            end
             return nil, "Type mismatch on field " .. context .. ": invalid value '" .. item .. "' does not match " .. what
          end
       end

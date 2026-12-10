@@ -26,6 +26,12 @@ type_rockspec.rockspec_format = "3.2"
 
 
 
+
+local dependency_pattern_3_0 = {
+   "%s*([a-zA-Z0-9%.%-%_]*/?[a-zA-Z0-9][a-zA-Z0-9%.%-%_]*)%s*([^/]*)",
+   "%s*([^:]*://%S*)%s*(.*)",
+}
+
 local rockspec_formats, versions = type_check.declare_schemas({
    ["1.0"] = {
       fields = {
@@ -139,7 +145,7 @@ local rockspec_formats, versions = type_check.declare_schemas({
          },
          dependencies = {
             _any = {
-               _pattern = "%s*([a-zA-Z0-9%.%-%_]*/?[a-zA-Z0-9][a-zA-Z0-9%.%-%_]*)%s*([^/]*)",
+               _pattern = dependency_pattern_3_0,
             },
          },
          build_dependencies = {
@@ -149,7 +155,7 @@ local rockspec_formats, versions = type_check.declare_schemas({
             _any = {
                _type = "string",
                _name = "a valid dependency string",
-               _pattern = "%s*([a-zA-Z0-9%.%-%_]*/?[a-zA-Z0-9][a-zA-Z0-9%.%-%_]*)%s*([^/]*)",
+               _pattern = dependency_pattern_3_0,
             },
          },
          test_dependencies = {
@@ -159,7 +165,7 @@ local rockspec_formats, versions = type_check.declare_schemas({
             _any = {
                _type = "string",
                _name = "a valid dependency string",
-               _pattern = "%s*([a-zA-Z0-9%.%-%_]*/?[a-zA-Z0-9][a-zA-Z0-9%.%-%_]*)%s*([^/]*)",
+               _pattern = dependency_pattern_3_0,
             },
          },
          build = {
